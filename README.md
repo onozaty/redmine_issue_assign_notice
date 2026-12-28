@@ -98,7 +98,6 @@ default:
 * Quote each entry. Without quotes, YAML does not read values such as `::1` and `*.example.org` correctly.
 * The setting applies to both the global Notice URL and the Notice URL of each project.
 * When the setting is present, notices are also not sent if the URL is not http/https or the hostname cannot be resolved on the Redmine server.
-* Ruby 2.7 or later is required. On older versions, no notices are sent when the setting is present.
 * The destination is checked when a notice is sent, not when the URL is saved. If a notice is blocked, a warning is written to the Redmine log.
 
 ## Development
@@ -116,7 +115,8 @@ bundle exec rake redmine:plugins:test NAME=redmine_issue_assign_notice RAILS_ENV
 
 ## Supported versions
 
-* Current version : Redmine 4.0.x or later
+* Current version : Redmine 5.1.x or later
+* 2.4.0 : Redmine 4.0.x or later
 * 2.3.0 : Redmine 3.0.x - 3.4.x, 4.0.x or later
 
 ## License

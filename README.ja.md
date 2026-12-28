@@ -98,7 +98,6 @@ default:
 * 値は引用符で囲んでください。引用符がないと、`::1` や `*.example.org` などがYAMLとして正しく読み込まれません。
 * 全体のNotice URLと、プロジェクト毎のNotice URLの両方が対象です。
 * 設定がある場合は、http/https以外のURLや、Redmineのサーバでホスト名を名前解決できないURLにも通知しません。
-* Ruby 2.7以降が必要です。それより古いバージョンで設定した場合、通知は送信されません。
 * チェックはURLの保存時ではなく、通知の送信時に行います。拒否した場合は、Redmineのログに警告を出力します。
 
 ## 開発
@@ -116,7 +115,8 @@ bundle exec rake redmine:plugins:test NAME=redmine_issue_assign_notice RAILS_ENV
 
 ## サポートバージョン
 
-* 最新バージョン : Redmine 4.0.x 以降
+* 最新バージョン : Redmine 5.1.x 以降
+* 2.4.0 : Redmine 4.0.x 以降
 * 2.3.0 : Redmine 3.0.x から 3.4.x、4.0.x 以降
 
 ## ライセンス
