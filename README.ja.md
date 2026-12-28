@@ -4,13 +4,11 @@
 
 ## インストール方法
 
-Redmineのプラグインディレクトリに、本リポジトリをクローンします。  
-その後、`bundle install`で依存するライブラリをインストールします。
+Redmineのプラグインディレクトリに、本リポジトリをクローンし、Redmineを再起動します。
 
 ```
 cd {RAILS_ROOT}/plugins
 git clone https://github.com/onozaty/redmine_issue_assign_notice.git
-bundle install --without development test
 ```
 
 ## 利用方法
@@ -67,6 +65,41 @@ Microsoft Teamsへの通知には、Teams Workflowsの「Webhook アラートを
 ### Disable sending description and notes?
 
 「Disable sending description and notes?」をチェックすると、説明および注記をメッセージに含みません。
+
+### 通知先の拒否
+
+信頼できないユーザがプロジェクトのNotice URLを設定できる環境(SaaSなど)では、内部のアドレスへの通知を拒否するように設定することを推奨します。
+
+Redmineの `config/configuration.yml` に拒否する通知先を記載し、Redmineを再起動してください。
+
+```yaml
+default:
+  redmine_issue_assign_notice_blocklist:
+    # リンクローカル
+    - "169.254.0.0/16"
+    - "fe80::/10"
+    # Redmineのサーバ自身(localhost)
+    - "127.0.0.0/8"
+    - "::1"
+    - "0.0.0.0"
+    - "::"
+    # プライベートネットワーク
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+    - "fc00::/7"
+    # ホスト名
+    - "internal.example.com"
+    - "*.example.org"
+```
+
+* 設定がない場合、通知先は制限されません。
+* 書き方はRedmine 7.0の `webhook_blocklist` と同じです。それぞれ独立した設定です。
+* 値は引用符で囲んでください。引用符がないと、`::1` や `*.example.org` などがYAMLとして正しく読み込まれません。
+* 全体のNotice URLと、プロジェクト毎のNotice URLの両方が対象です。
+* 設定がある場合は、http/https以外のURLや、Redmineのサーバでホスト名を名前解決できないURLにも通知しません。
+* Ruby 2.7以降が必要です。それより古いバージョンで設定した場合、通知は送信されません。
+* チェックはURLの保存時ではなく、通知の送信時に行います。拒否した場合は、Redmineのログに警告を出力します。
 
 ## 開発
 
