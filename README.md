@@ -4,13 +4,11 @@ It is a plugin of [Redmine](http://www.redmine.org) that notifies Slack, Rocket.
 
 ## Installation
 
-Clone this repository to the Redmine plugin directory.  
-Then use `bundle install` to install the dependent libraries. 
+Clone this repository to the Redmine plugin directory, and restart Redmine.
 
 ```
 cd {RAILS_ROOT}/plugins
 git clone https://github.com/onozaty/redmine_issue_assign_notice.git
-bundle install --without development test
 ```
 
 ## Usage
@@ -68,6 +66,40 @@ The ID to be entered depends on the notification destination.
 
 If you check "Disable sending description and notes?", the issue description and notes will not be included in notices.
 
+### Block notice destinations
+
+If users you do not fully trust can set the Notice URL of a project (hosted Redmine, for example), it is recommended to block notices to internal addresses.
+
+List the destinations to block in Redmine's `config/configuration.yml`, and restart Redmine.
+
+```yaml
+default:
+  redmine_issue_assign_notice_blocklist:
+    # Link-local
+    - "169.254.0.0/16"
+    - "fe80::/10"
+    # The Redmine server itself (localhost)
+    - "127.0.0.0/8"
+    - "::1"
+    - "0.0.0.0"
+    - "::"
+    # Private networks
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+    - "fc00::/7"
+    # Hostnames
+    - "internal.example.com"
+    - "*.example.org"
+```
+
+* If the setting is absent, no destination is blocked.
+* The format is the same as `webhook_blocklist` of Redmine 7.0. The two settings are independent.
+* Quote each entry. Without quotes, YAML does not read values such as `::1` and `*.example.org` correctly.
+* The setting applies to both the global Notice URL and the Notice URL of each project.
+* When the setting is present, notices are also not sent if the URL is not http/https or the hostname cannot be resolved on the Redmine server.
+* The destination is checked when a notice is sent, not when the URL is saved. If a notice is blocked, a warning is written to the Redmine log.
+
 ## Development
 
 A Dev Container is provided for development. Open this repository in VS Code and reopen it in the container.
@@ -83,7 +115,8 @@ bundle exec rake redmine:plugins:test NAME=redmine_issue_assign_notice RAILS_ENV
 
 ## Supported versions
 
-* Current version : Redmine 4.0.x or later
+* Current version : Redmine 5.1.x or later
+* 2.4.0 : Redmine 4.0.x or later
 * 2.3.0 : Redmine 3.0.x - 3.4.x, 4.0.x or later
 
 ## License
